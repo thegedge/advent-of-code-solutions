@@ -2,10 +2,10 @@
   "name": "advent-of-code-solutions",
   "version": "2.0.23",
   "description": "Solutions for various Advent of Coders",
-  "main": "index.mjs",
-  "repository": "https://github.com/thegedge/advent-of-code-solutions",
-  "author": "Jason Gedge",
   "license": "MIT",
+  "author": "Jason Gedge",
+  "repository": "https://github.com/thegedge/advent-of-code-solutions",
+  "main": "index.mjs",
   "dependencies": {
     "lodash-es": "^4.17.21"
   },
@@ -13,7 +13,7 @@
     "@types/lodash-es": "^4.17.12",
     "@types/node": "^24.10.1",
     "node-html-parser": "^7.0.1",
-    "ollama": "^0.6.3",
+    "openai": "^7.74.0",
     "prettier": "^3.7.3",
     "typescript": "^5.9.3",
     "yalps": "0.6.3"
