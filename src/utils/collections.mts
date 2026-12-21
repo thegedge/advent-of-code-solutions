@@ -64,9 +64,11 @@ type Tuples<T> = T extends [Iterable<infer T1>, ...infer Rest]
  *  // ]
  *  //
  */
-export function* cartesianProduct<T extends Iterable<any>[]>(...iterables: T): Generator<Tuples<T>> {
+export const cartesianProduct = function* <T extends Iterable<any>[]>(
+  ...iterables: T
+): Generator<Tuples<T>> {
   const result: unknown[] = [];
-  function* recurse(iterables: Iterable<any>[]): Generator<Tuples<T>> {
+  const recurse = function* (iterables: Iterable<any>[]): Generator<Tuples<T>> {
     const [iterable, ...rest] = iterables;
     if (!iterable) {
       yield [...result] as Tuples<T>;
@@ -78,15 +80,18 @@ export function* cartesianProduct<T extends Iterable<any>[]>(...iterables: T): G
       yield* recurse(rest);
       result.pop();
     }
-  }
+  };
 
   yield* recurse(iterables);
-}
+};
 
 /**
  * Sum the values of an iterable using a mapping function.
  */
-export const sumOf = <T, N extends number | bigint>(iterable: Iterable<T>, fn: (item: T, index: number) => N): N => {
+export const sumOf = <T, N extends number | bigint>(
+  iterable: Iterable<T>,
+  fn: (item: T, index: number) => N,
+): N => {
   let sum: N | undefined;
   let index = 0;
   for (const item of iterable) {
@@ -113,7 +118,7 @@ export const sumOf = <T, N extends number | bigint>(iterable: Iterable<T>, fn: (
  */
 export const minBy = <T, N extends number | bigint>(
   iterable: Iterable<T>,
-  fn: (item: T, index: number) => N
+  fn: (item: T, index: number) => N,
 ): T | undefined => {
   let max: T | undefined;
   let minValue: N | undefined;
@@ -135,7 +140,10 @@ export const minBy = <T, N extends number | bigint>(
  *
  * @returns The minimum mapped value, or null if the array is empty.
  */
-export const minOf = <T, R extends number | bigint>(arr: T[], fn: (item: T, index: number) => R): R | undefined => {
+export const minOf = <T, R extends number | bigint>(
+  arr: T[],
+  fn: (item: T, index: number) => R,
+): R | undefined => {
   return arr.reduce(
     (min, item, index) => {
       const value = fn(item, index);
@@ -144,7 +152,7 @@ export const minOf = <T, R extends number | bigint>(arr: T[], fn: (item: T, inde
       }
       return min < value ? min : value;
     },
-    undefined as R | undefined
+    undefined as R | undefined,
   );
 };
 
@@ -155,7 +163,7 @@ export const minOf = <T, R extends number | bigint>(arr: T[], fn: (item: T, inde
  */
 export const maxBy = <T, N extends number | bigint>(
   iterable: Iterable<T>,
-  fn: (item: T, index: number) => N
+  fn: (item: T, index: number) => N,
 ): T | undefined => {
   let max: T | undefined;
   let maxValue: N | undefined;
@@ -179,7 +187,7 @@ export const maxBy = <T, N extends number | bigint>(
  */
 export const maxOf = <T, N extends number | bigint>(
   iterable: Iterable<T>,
-  fn: (item: T, index: number) => N
+  fn: (item: T, index: number) => N,
 ): N | undefined => {
   let maxValue: N | undefined;
   let index = 0;
@@ -199,7 +207,7 @@ export const maxOf = <T, N extends number | bigint>(
  */
 export const countBy = <T extends SimpleLiteral, V extends SimpleLiteral>(
   iterable: Iterable<T>,
-  selector: (element: T, index: number) => V
+  selector: (element: T, index: number) => V,
 ): Map<V, number> => {
   let index = 0;
   const result = new Map<V, number>();
@@ -319,7 +327,11 @@ const HOLE = Symbol("HOLE");
  * Array.from(nonOverlappingPairs([1, 2, 3, 4, 5], 2))
  */
 export const nonOverlappingPairs = function* <T>(list: T[], numPairs: number): Generator<[T, T][]> {
-  function* recurse<T>(list: (T | typeof HOLE)[], numPairs: number, start = 0): Generator<[T, T][]> {
+  const recurse = function* <T>(
+    list: (T | typeof HOLE)[],
+    numPairs: number,
+    start = 0,
+  ): Generator<[T, T][]> {
     if (numPairs == 0) {
       yield [];
       return;
@@ -348,7 +360,7 @@ export const nonOverlappingPairs = function* <T>(list: T[], numPairs: number): G
 
       list[i] = valueA;
     }
-  }
+  };
 
   yield* recurse(list, numPairs);
 };

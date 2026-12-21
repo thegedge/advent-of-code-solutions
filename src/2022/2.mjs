@@ -23,8 +23,8 @@ console.log(
     data.split("\n").map((group) => {
       const [them, me] = group.split(" ").map((v) => CHOICE[v]);
       return me + 3 * ((me - them + 4) % 3);
-    })
-  )
+    }),
+  ),
 );
 
 console.log(
@@ -32,6 +32,6 @@ console.log(
     data.split("\n").map((group) => {
       const [them, me] = group.split(" ").map((v) => CHOICE[v]);
       return 3 * (me - 1) + ((them + me) % 3) + 1;
-    })
-  )
+    }),
+  ),
 );

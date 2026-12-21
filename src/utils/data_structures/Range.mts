@@ -80,7 +80,10 @@ export class Range<T extends number | bigint = number> {
       return [overlapping, []];
     } else {
       // This range is completely contained in the given range
-      return [overlapping, [new Range(range.lo, (this.lo - 1) as T), new Range(this.hi + (this.ONE as any), range.hi)]];
+      return [
+        overlapping,
+        [new Range(range.lo, (this.lo - 1) as T), new Range(this.hi + (this.ONE as any), range.hi)],
+      ];
     }
   }
 

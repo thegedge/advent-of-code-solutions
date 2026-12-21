@@ -11,7 +11,7 @@ import type { Graph, Primitive } from "./index.mts";
  * @returns a mapping from the node to the shortest distance to that node
  */
 
-export function bfs<ValueT, NodeT, KeyT extends Primitive>(
+export const bfs = <ValueT, NodeT, KeyT extends Primitive>(
   map: Graph<ValueT, NodeT, KeyT, number>,
   options: {
     /** The nodes to start expanding from */
@@ -25,15 +25,15 @@ export function bfs<ValueT, NodeT, KeyT extends Primitive>(
     maxDistance?: number;
 
     /** Callback function for when we visit a node */
-    process: (
+    process?: (
       map: Graph<ValueT, NodeT, KeyT, number>,
       node: NodeT,
       distance: number,
-      alreadyVisited: boolean
+      alreadyVisited: boolean,
     ) => boolean | void;
-  }
-): Map<KeyT, number> {
-  const { process, startingNodes, maxDistance = Infinity } = options;
+  },
+): Map<KeyT, number> => {
+  const { process = () => false, startingNodes, maxDistance = Infinity } = options;
 
   const visited = new Map<KeyT, number>();
   const queue: [NodeT, number][] = startingNodes.map((n) => [n, 0]);
@@ -59,10 +59,10 @@ export function bfs<ValueT, NodeT, KeyT extends Primitive>(
       queue.push(
         ...next.map((neighbour): [NodeT, number] => {
           return [neighbour, distance + map.edgeWeight(node, neighbour)];
-        })
+        }),
       );
     });
   }
 
   return visited;
-}
+};

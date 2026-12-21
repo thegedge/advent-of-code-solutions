@@ -3,6 +3,7 @@ import { parse } from "node-html-parser";
 import { mkdir, rm, statfs, writeFile } from "node:fs/promises";
 import { parseArgs, styleText } from "node:util";
 import OpenAI from "openai";
+
 import { cachedRead, cachedReadJson, memoize } from "./src/utils/utility.mts";
 
 type JSONScalar = string | number | bigint | boolean | null;
@@ -67,32 +68,25 @@ const puzzleParts = memoize(async (year: number, problem: number) => {
 });
 
 const inputData = async (year: number, problem: number): Promise<Puzzle> => {
-  return await cachedReadJson<Puzzle>(
-    `${year}/${problem}/main.json`,
-    async () => {
-      const elements = await puzzleParts(year, problem);
+  return await cachedReadJson<Puzzle>(`${year}/${problem}/main.json`, async () => {
+    const elements = await puzzleParts(year, problem);
 
-      const results: string[] = [];
-      for (const element of elements) {
-        for (const code of element.querySelectorAll("p code")) {
-          if (
-            code.parentNode?.textContent?.includes("Your puzzle answer was")
-          ) {
-            results.push(code.text.trim());
-          }
+    const results: string[] = [];
+    for (const element of elements) {
+      for (const code of element.querySelectorAll("p code")) {
+        if (code.parentNode?.textContent?.includes("Your puzzle answer was")) {
+          results.push(code.text.trim());
         }
       }
+    }
 
-      return {
-        name: "Main input",
-        input: await fetch(
-          `https://adventofcode.com/${year}/day/${problem}/input`,
-        ),
-        outputPart1: results[0],
-        outputPart2: results[1],
-      };
-    },
-  );
+    return {
+      name: "Main input",
+      input: await fetch(`https://adventofcode.com/${year}/day/${problem}/input`),
+      outputPart1: results[0],
+      outputPart2: results[1],
+    };
+  });
 };
 
 const importProblem = async (year: number, problem: number) => {
@@ -120,113 +114,105 @@ const importProblem = async (year: number, problem: number) => {
   }
 };
 
-const fetchExamples = async (
-  year: number,
-  problem: number,
-): Promise<Puzzle[]> => {
-  const puzzles = await cachedReadJson<Puzzle[]>(
-    `${year}/${problem}/examples.json`,
-    async () => {
-      const client = new OpenAI({
-        baseURL: "http://127.0.0.1:8080/v1",
-        apiKey: "llama-swap",
-      });
+const fetchExamples = async (year: number, problem: number): Promise<Puzzle[]> => {
+  const puzzles = await cachedReadJson<Puzzle[]>(`${year}/${problem}/examples.json`, async () => {
+    const client = new OpenAI({
+      baseURL: "http://127.0.0.1:8080/v1",
+      apiKey: "llama-swap",
+    });
 
-      const elements = await puzzleParts(year, problem);
+    const elements = await puzzleParts(year, problem);
 
-      // @ts-expect-error - using llama.cpp extension fields not in OpenAI TS types (repeat_penalty)
-      const response = await client.chat.completions.create({
-        model: "simple",
-        response_format: {
-          type: "json_schema",
-          json_schema: {
-            name: "examples",
-            strict: true,
-            schema: {
-              type: "array",
-              items: {
-                type: "object",
-                properties: {
-                  input: {
-                    type: "string",
-                    minLength: 1,
-                  },
-                  outputPart1: { type: ["string", "null"] },
-                  outputPart2: { type: ["string", "null"] },
+    const response = await client.chat.completions.create({
+      model: "simple",
+      response_format: {
+        type: "json_schema",
+        json_schema: {
+          name: "examples",
+          strict: true,
+          schema: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                input: {
+                  type: "string",
+                  minLength: 1,
                 },
-                required: ["input", "outputPart1", "outputPart2"],
-                additionalProperties: false,
+                outputPart1: { type: ["string", "null"] },
+                outputPart2: { type: ["string", "null"] },
               },
+              required: ["input", "outputPart1", "outputPart2"],
+              additionalProperties: false,
             },
           },
         },
-        reasoning_effort: "high",
-        temperature: 0.0,
-        seed: 123,
-        max_tokens: 4096,
-        frequency_penalty: 0,
-        presence_penalty: 0,
-        repeat_penalty: 1.0,
-        messages: [
-          {
-            role: "system",
-            content: SYSTEM_PROMPT,
-          },
-          {
-            role: "user",
-            content: elements
-              .map((e, index) =>
-                `
+      },
+      reasoning_effort: "high",
+      temperature: 0.0,
+      seed: 123,
+      max_tokens: 4096,
+      frequency_penalty: 0,
+      presence_penalty: 0,
+      // @ts-expect-error - using llama.cpp extension fields not found in OpenAI TS types
+      repeat_penalty: 1.0,
+      messages: [
+        {
+          role: "system",
+          content: SYSTEM_PROMPT,
+        },
+        {
+          role: "user",
+          content: elements
+            .map((e, index) =>
+              `
                   Part ${index + 1}:
 
                   \`\`\`html
                   ${e.innerHTML}
                   \`\`\`
                 `
-                  .trim()
-                  .replaceAll(/^\s+/gm, ""),
-              )
-              .join("\n\n"),
-          },
-        ],
-        stream: true,
-      });
+                .trim()
+                .replaceAll(/^\s+/gm, ""),
+            )
+            .join("\n\n"),
+        },
+      ],
+      stream: true,
+    });
 
-      const frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
-      let value = 0;
-      process.stdout.write(
-        "\x1b[?25lFetching examples from the AI assistant  ",
-      );
-      const interval = setInterval(() => {
-        value = (value + 1) % frames.length;
-        process.stdout.write(`\b${frames[value]}`);
-      }, 100);
+    const frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
+    let value = 0;
+    process.stdout.write("\x1b[?25lFetching examples from the AI assistant  ");
+    const interval = setInterval(() => {
+      value = (value + 1) % frames.length;
+      process.stdout.write(`\b${frames[value]}`);
+    }, 100);
 
-      let content = "";
-      try {
-        for await (const chunk of response) {
-          const chunkContent = chunk.choices[0]?.delta?.content;
-          if (chunkContent) {
-            content += chunkContent;
-          }
+    let content = "";
+    try {
+      for await (const chunk of response) {
+        const chunkContent = chunk.choices[0]?.delta?.content;
+        if (chunkContent) {
+          content += chunkContent;
         }
-      } finally {
-        process.stdout.write("\x1b[?25h");
-        clearInterval(interval);
       }
+    } finally {
+      process.stdout.write("\x1b[?25h");
+      clearInterval(interval);
+    }
 
-      if (!content) {
-        return [];
-      }
+    if (!content) {
+      return [];
+    }
 
-      const sanitized = content
-        .replaceAll(/<think>[\s\S]*?<\/think>\s*/g, "")
-        // oxlint-disable-next-line no-useless-escape -- oxlint rule is wrong, \A is valid
-        .replace(/\A[^[]+|[^]]+\Z/, "")
-        .trim();
-      return JSON.parse(sanitized) as Puzzle[];
-    },
-  );
+    const sanitized = content
+      .replaceAll(/<think>[\s\S]*?<\/think>\s*/g, "")
+      // oxlint-disable-next-line no-useless-escape -- oxlint rule is wrong, \A is valid
+      .replace(/\A[^[]+|[^]]+\Z/, "")
+      .trim();
+    return JSON.parse(sanitized) as Puzzle[];
+  });
 
   return puzzles.map((v, index) => ({
     ...v,
@@ -242,12 +228,7 @@ const createProblemModule = async (year: number, problem: number) => {
     await statfs(path);
     return; // stat throws if the file doesn't exist, so if we get here, we bail
   } catch (error) {
-    if (
-      typeof error === "object" &&
-      error !== null &&
-      "code" in error &&
-      error.code !== "ENOENT"
-    ) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code !== "ENOENT") {
       throw error;
     }
 
@@ -327,8 +308,7 @@ const main = async (argv: string[]) => {
       return null;
     }
 
-    const mappedInput =
-      mod.inputMapper?.(puzzle.input, puzzle.name) ?? puzzle.input;
+    const mappedInput = mod.inputMapper?.(puzzle.input, puzzle.name) ?? puzzle.input;
     return {
       puzzle,
       part1:
@@ -357,7 +337,7 @@ const main = async (argv: string[]) => {
         part1Emoji,
         styleText("dim", "Part 1 result:"),
         part1Result instanceof Error
-          ? styleText("red", part1Result.message)
+          ? styleText("red", part1Result.stack || part1Result.message)
           : String(part1Result),
         styleText(["italic", "cyan"], `(${part1Duration})`),
       );
@@ -369,7 +349,9 @@ const main = async (argv: string[]) => {
       console.log(
         part2Emoji,
         styleText("dim", "Part 2 result:"),
-        String(part2Result),
+        part2Result instanceof Error
+          ? styleText("red", part2Result.stack || part2Result.message)
+          : String(part2Result),
         styleText(["italic", "cyan"], `(${part2Duration})`),
       );
     }
@@ -402,10 +384,7 @@ const measure = <T,>(fn: () => T): [result: T | Error, duration: string] => {
   return [result, measurement];
 };
 
-const emojiForResult = (
-  result: unknown,
-  expected: JSONScalar | undefined,
-): "✅" | "❌" | "❓" => {
+const emojiForResult = (result: unknown, expected: JSONScalar | undefined): "✅" | "❌" | "❓" => {
   if (expected == null) {
     if (result == null) {
       return "✅";

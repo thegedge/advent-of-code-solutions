@@ -43,7 +43,7 @@ const readMap = (group) => {
   return trimEnds(group.split("\n")).map((row) =>
     trimEnds(row)
       .split("")
-      .map((cell) => valueFor(cell))
+      .map((cell) => valueFor(cell)),
   );
 };
 
@@ -56,8 +56,8 @@ const updateMap = (map) => {
         ((row[mod(x + 1, w)] & 0x8) != 0 ? 0x8 : 0) |
         ((row[mod(x - 1, w)] & 0x4) != 0 ? 0x4 : 0) |
         ((map[mod(y + 1, h)][x] & 0x2) != 0 ? 0x2 : 0) |
-        ((map[mod(y - 1, h)][x] & 0x1) != 0 ? 0x1 : 0)
-    )
+        ((map[mod(y - 1, h)][x] & 0x1) != 0 ? 0x1 : 0),
+    ),
   );
 };
 
@@ -92,7 +92,9 @@ const countMoves = (map, from, to, ddump) => {
     const newPositionsToCheck = positionsToCheck;
     positionsToCheck = new Set();
 
-    if (ddump) dump(map);
+    if (ddump) {
+      dump(map);
+    }
 
     for (const encodedPosition of newPositionsToCheck) {
       const [x, y] = decode(encodedPosition, w);
@@ -104,7 +106,9 @@ const countMoves = (map, from, to, ddump) => {
           return [iter, map];
         }
 
-        if (ddump) console.log(x, y, newX, newY);
+        if (ddump) {
+          console.log(x, y, newX, newY);
+        }
 
         if (inRange(newX, 0, w) && inRange(newY, 0, h) && map[newY][newX] == 0) {
           // map[y][x] == 0 means there's no blizzard at (newX,newY)
@@ -118,7 +122,9 @@ const countMoves = (map, from, to, ddump) => {
       }
     }
 
-    if (ddump) console.log();
+    if (ddump) {
+      console.log();
+    }
   }
 
   throw new Error("uh oh");

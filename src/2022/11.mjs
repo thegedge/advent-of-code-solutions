@@ -39,7 +39,7 @@ const simulate = (monkeys, numRounds) => {
 const monkeyBusiness = (monkeys) => {
   return take(
     monkeys.map((m) => m.inspected).sort((a, b) => b - a),
-    2
+    2,
   ).reduce(multiply);
 };
 
@@ -49,7 +49,7 @@ console.log(
     const monkeys = readMonkeys(scenario, (f) => (old) => Math.floor(f(old) / 3));
     simulate(monkeys, 20);
     return monkeyBusiness(monkeys);
-  })
+  }),
 );
 
 // Part 2
@@ -58,5 +58,5 @@ console.log(
     const monkeys = readMonkeys(scenario, identity);
     simulate(monkeys, 10_000);
     return monkeyBusiness(monkeys);
-  })
+  }),
 );

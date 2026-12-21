@@ -142,11 +142,11 @@ export const solvePart2 = (input: ReturnType<typeof inputMapper>, name: string) 
       // If the sign varies, we need to perform a flip along the relevant axis
       if (Math.sign(a[0] - b[0]) != Math.sign(known[0][0] - known[1][0])) {
         destRow = N - 1 - destRow;
-        a[0] = N - 1 - a[0];
+        a = [N - 1 - a[0], a[1]];
       }
       if (Math.sign(a[1] - b[1]) != Math.sign(known[0][1] - known[1][1])) {
         destCol = N - 1 - destCol;
-        a[1] = N - 1 - a[1];
+        a = [a[0], N - 1 - a[1]];
       }
 
       // Now that everything is in place, adjust by how much we need to translate to move the

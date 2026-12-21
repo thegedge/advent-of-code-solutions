@@ -1,13 +1,13 @@
 export const inputMapper = (data: string) => {
-  return data.split("\n").map((line) => {
+  return data.split("\n").map((_line) => {
     //
   });
 };
 
-export const solvePart1 = (data: ReturnType<typeof inputMapper>) => {
+export const solvePart1 = (_data: ReturnType<typeof inputMapper>) => {
   //
 };
 
-export const solvePart2 = (data: ReturnType<typeof inputMapper>) => {
+export const solvePart2 = (_data: ReturnType<typeof inputMapper>) => {
   //
 };

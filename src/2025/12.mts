@@ -5,7 +5,7 @@ export const inputMapper = (input: string) => {
   const sections = input.split("\n\n");
   const areasString = sections.pop()!;
 
-  const gifts = sections.map((section, index) => {
+  const gifts = sections.map((section, _index) => {
     const firstNewLine = section.indexOf("\n");
     return GridShape.fromString(section.slice(firstNewLine + 1));
   });
@@ -24,7 +24,7 @@ export const inputMapper = (input: string) => {
   };
 };
 
-const fit = (grid: GridShape, shapes: GridShape[]): GridShape | null => {
+const _fit = (grid: GridShape, shapes: GridShape[]): GridShape | null => {
   let myShape = shapes.pop();
   if (!myShape) {
     return grid;
@@ -41,7 +41,7 @@ const fit = (grid: GridShape, shapes: GridShape[]): GridShape | null => {
           }
 
           const newGrid = grid.union(shapeTest);
-          const test = fit(newGrid, shapes);
+          const test = _fit(newGrid, shapes);
           if (test) {
             return test;
           }
@@ -95,6 +95,6 @@ export const solvePart1 = (input: ReturnType<typeof inputMapper>) => {
   });
 };
 
-export const solvePart2 = (input: ReturnType<typeof inputMapper>) => {
+export const solvePart2 = (_input: ReturnType<typeof inputMapper>) => {
   // Nothing to solve, there's no part two!
 };

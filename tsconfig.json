@@ -8,7 +8,6 @@
     "allowJs": false,
     "checkJs": false,
     "skipLibCheck": true,
-    "alwaysStrict": true,
 
     "target": "esnext",
     "module": "nodenext",
@@ -17,7 +16,6 @@
     "declaration": true,
     "isolatedDeclarations": false,
     "isolatedModules": true,
-    "allowSyntheticDefaultImports": true,
 
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,

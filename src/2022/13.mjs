@@ -44,15 +44,15 @@ console.log(
       scenario.split("\n\n").map((pair, index) => {
         const [left, right] = pair.split("\n").map((v) => eval(v)); // thank you, eval ((((:
         return compare(left, right) == -1 ? index + 1 : 0;
-      })
+      }),
     );
-  })
+  }),
 );
 
 // Part 2
 console.log(
   data.split("\n---\n").map((scenario) => {
-    const pairs = scenario.split("\n\n").flatMap((pair, index) => {
+    const pairs = scenario.split("\n\n").flatMap((pair, _index) => {
       return pair.split("\n").map((v) => eval(v));
     });
 
@@ -60,6 +60,8 @@ console.log(
     const b = [[6]];
     const packets = [a, b, ...pairs];
     packets.sort(compare);
-    return (packets.findIndex((v) => isEqual(a, v)) + 1) * (packets.findIndex((v) => isEqual(b, v)) + 1);
-  })
+    return (
+      (packets.findIndex((v) => isEqual(a, v)) + 1) * (packets.findIndex((v) => isEqual(b, v)) + 1)
+    );
+  }),
 );

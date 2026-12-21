@@ -1,4 +1,4 @@
-import { range, transpose } from "../utils/collections.mts";
+import { range } from "../utils/collections.mts";
 import { dumpMapData, findHorizontalRuns } from "../utils/graphs/index.mts";
 
 const LINE_REGEX = /p=(?<px>-?\d+),(?<py>-?\d+) v=(?<vx>-?\d+),(?<vy>-?\d+)/;
@@ -22,7 +22,12 @@ export const inputMapper = (data: string) => {
   });
 };
 
-const positionsAfter = (robots: Robot[], width: number, height: number, seconds: bigint): Robot[] => {
+const positionsAfter = (
+  robots: Robot[],
+  width: number,
+  height: number,
+  seconds: bigint,
+): Robot[] => {
   return robots.map((robot) => {
     const px = Number((BigInt(robot.px) + BigInt(robot.vx) * BigInt(seconds)) % BigInt(width));
     const py = Number((BigInt(robot.py) + BigInt(robot.vy) * BigInt(seconds)) % BigInt(height));
@@ -105,18 +110,18 @@ const findTreePicture = (robots: Robot[], width: number, height: number): [Robot
             }
             return [start + (length - 1) / 2, length] as const;
           })
-          .filter((v) => !!v)
+          .filter((v) => !!v),
       );
     });
-    const verticalRuns = transpose(robotsMap).map((row) => {
-      return new Map(
-        findHorizontalRuns(row)
-          .map(([start, length]) => {
-            return [start + (length - 1) / 2, length] as const;
-          })
-          .filter((v) => !!v)
-      );
-    });
+    // const verticalRuns = transpose(robotsMap).map((row) => {
+    //   return new Map(
+    //     findHorizontalRuns(row)
+    //       .map(([start, length]) => {
+    //         return [start + (length - 1) / 2, length] as const;
+    //       })
+    //       .filter((v) => !!v),
+    //   );
+    // });
 
     // Now that we have some runs, find a sufficiently long horizontal run.
     //
@@ -132,24 +137,24 @@ const findTreePicture = (robots: Robot[], width: number, height: number): [Robot
           continue;
         }
 
-        const halfLength = (length - 1) / 2;
-        const leftRunsMap = verticalRuns[center - halfLength];
-        const rightRunsMap = verticalRuns[center + halfLength];
-
-        const leftLength = leftRunsMap.get(row) ?? 0;
-        const rightLength = rightRunsMap.get(row) ?? 0;
+        // const halfLength = (length - 1) / 2;
+        // const leftRunsMap = verticalRuns[center - halfLength];
+        // const rightRunsMap = verticalRuns[center + halfLength];
+        //
+        // const leftLength = leftRunsMap.get(row) ?? 0;
+        // const rightLength = rightRunsMap.get(row) ?? 0;
 
         // I just happened to be debugging with this, but it found the solution
         frames.push([row, center]);
         return;
 
-        if (leftLength == rightLength && leftLength >= 16) {
-          // Okay, we nearly have a frame. We have a top and two sides. Is there a bottom?
-          const bottomRuns = horizontalRuns[row + leftLength];
-          if (bottomRuns?.get(center) == length) {
-            frames.push([row, center]);
-          }
-        }
+        // if (leftLength == rightLength && leftLength >= 16) {
+        //   // Okay, we nearly have a frame. We have a top and two sides. Is there a bottom?
+        //   const bottomRuns = horizontalRuns[row + leftLength];
+        //   if (bottomRuns?.get(center) == length) {
+        //     frames.push([row, center]);
+        //   }
+        // }
       }
     });
 

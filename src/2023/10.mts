@@ -74,13 +74,7 @@ export const solvePart1 = (map: ReturnType<typeof inputMapper>) => {
 export const solvePart2 = (map: ReturnType<typeof inputMapper>) => {
   // TODO not sure how to solve this one immediately, moving on!
 
-  const startingNodes = map.findCoords("S")!;
-  const loop = bfs(map, {
-    startingNodes,
-    process: (_map, node, distance) => {
-      //
-    },
-  });
+  const _startingNodes = map.findCoords("S")!;
 
   // console.log(dumpMapData(loop, { stringify: (v) => (v == null ? "x" : v) }));
   // console.log();

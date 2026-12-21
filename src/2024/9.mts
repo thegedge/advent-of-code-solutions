@@ -71,7 +71,9 @@ export const solvePart2 = ({ files, empties }: ReturnType<typeof inputMapper>) =
   }
 
   for (let fileIndex = files.length - 1; fileIndex > 0; --fileIndex) {
-    const bestEmptyIndex = emptiesWithCurrentPosition.findIndex((empty) => files[fileIndex].size <= empty.size);
+    const bestEmptyIndex = emptiesWithCurrentPosition.findIndex(
+      (empty) => files[fileIndex].size <= empty.size,
+    );
     if (bestEmptyIndex >= 0 && bestEmptyIndex < fileIndex) {
       const bestEmpty = emptiesWithCurrentPosition[bestEmptyIndex];
       positionedFiles.push({ ...files[fileIndex], position: bestEmpty.position });

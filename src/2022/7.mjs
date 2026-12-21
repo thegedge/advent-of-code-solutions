@@ -20,7 +20,8 @@ const processCommand = ([pwd, fs], group) => {
   return [pwd, fs];
 };
 
-const buildFs = (commands) => commands.reduce((fs, c) => processCommand(fs, c.trim()), ["/", {}])[1];
+const buildFs = (commands) =>
+  commands.reduce((fs, c) => processCommand(fs, c.trim()), ["/", {}])[1];
 
 const pathComponents = (pathname) => {
   const dir = path.dirname(pathname);
@@ -49,7 +50,7 @@ console.log(
     const fs = buildFs(group.split(/\n?\$ /m));
     const sizes = computeSizes(fs);
     return sum(Object.values(sizes).filter((v) => v <= 100000));
-  })
+  }),
 );
 
 // Part 2
@@ -61,5 +62,5 @@ console.log(
     return Object.values(sizes)
       .sort((a, b) => a - b)
       .find((v) => v >= toFree);
-  })
+  }),
 );

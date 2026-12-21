@@ -68,7 +68,7 @@ const bfs = (cubes, cube, minX, maxX, minY, maxY, minZ, maxZ) => {
 // Part 1
 data
   .split("\n---\n")
-  .map((group, index) => {
+  .map((group, _index) => {
     // The idea here is to give each side a unique key. If that key is already in our map, flag it as hidden.
     // To simplify our count at the end, we use 0 to mean "hidden" and 1 to mean "exposed"
     const data = {};
@@ -84,7 +84,7 @@ data
 // Part 2
 data
   .split("\n---\n")
-  .map((group, index) => {
+  .map((group, _index) => {
     // First we want to collect data similar to part 1 above, but we'll also keep track of the cubes and the min/max
     // extents of every cube, to keep track of the cube that contains all cubes.
     let minX = Number.POSITIVE_INFINITY;

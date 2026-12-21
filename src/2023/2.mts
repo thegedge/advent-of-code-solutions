@@ -13,8 +13,8 @@ const parseLine = (game: string) => {
           game.split(",").map((piece) => {
             const [num, color] = piece.trim().split(" ");
             return [color, BigInt(num)];
-          })
-        )
+          }),
+        ),
       );
     }),
   };

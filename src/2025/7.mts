@@ -70,7 +70,7 @@ export const solvePart2 = (input: ReturnType<typeof inputMapper>) => {
           [coord[0], coord[1] + 1],
           [coord[0], coord[1] - 1],
         ] as const,
-        (coord) => (input.validCoord(coord) ? recurse(coord) : 0)
+        (coord) => (input.validCoord(coord) ? recurse(coord) : 0),
       );
     } else {
       value = recurse([coord[0] + 1, coord[1]]);

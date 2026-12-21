@@ -40,11 +40,15 @@ const key = (x, y) => `${x},${y}`;
 const occupied = (elves, x, y) => key(x, y) in elves;
 const readMap = (group) => group.split("\n").map((row) => row.split(""));
 const findElves = (map) =>
-  Object.fromEntries(map.flatMap((row, y) => row.flatMap((v, x) => (v == "#" ? [[key(x, y), [x, y]]] : []))));
+  Object.fromEntries(
+    map.flatMap((row, y) => row.flatMap((v, x) => (v == "#" ? [[key(x, y), [x, y]]] : []))),
+  );
 
 const desiredPositions = (elves, round) => {
   return Object.values(elves).map((pos) => {
-    const allEmpty = deltas.every((delta) => !occupied(elves, pos[0] + delta[0], pos[1] + delta[1]));
+    const allEmpty = deltas.every(
+      (delta) => !occupied(elves, pos[0] + delta[0], pos[1] + delta[1]),
+    );
     if (allEmpty) {
       return undefined;
     }
@@ -118,7 +122,10 @@ const countEmpty = (elves) => {
 
 const simulate = (elves, rounds) => {
   for (let round = 0; round < rounds; ++round) {
-    process.env.DUMP_MAP && countEmpty(elves);
+    if (process.env.DUMP_MAP) {
+      countEmpty(elves);
+    }
+
     const positions = desiredPositions(elves, round);
     const anyMoved = makeMoves(elves, positions);
     if (!anyMoved) {

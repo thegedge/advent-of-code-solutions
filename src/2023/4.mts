@@ -6,7 +6,7 @@ const numWinning = (line: string) => {
     s
       .trim()
       .split(/ +/)
-      .map((n) => BigInt(n.trim()))
+      .map((n) => BigInt(n.trim())),
   );
 
   return sumOf(winning, (n) => (card.includes(n) ? 1n : 0n));

@@ -3,7 +3,8 @@ import fs from "node:fs/promises";
 
 const data = await fs.readFile("./15.in", "utf8");
 
-const regex = /Sensor at x=(?<sx>-?\d+), y=(?<sy>-?\d+): closest beacon is at x=(?<bx>-?\d+), y=(?<by>-?\d+)/;
+const regex =
+  /Sensor at x=(?<sx>-?\d+), y=(?<sy>-?\d+): closest beacon is at x=(?<bx>-?\d+), y=(?<by>-?\d+)/;
 const parseLine = (line) => {
   const { sx, sy, bx, by } = mapValues(regex.exec(line).groups, Number);
   return [sx, sy, l1(sx, sy, bx, by)];
@@ -70,7 +71,7 @@ console.log(
   data.split("\n---\n").map((scenario, index) => {
     const sensorsAndBeacons = scenario.split("\n").map(parseLine);
     return numNoBeaconPositions(sensorsAndBeacons, index == 0 ? 10 : 2_000_000);
-  })
+  }),
 );
 
 // Part 2
@@ -79,5 +80,5 @@ console.log(
     const sensorsAndBeacons = scenario.split("\n").map(parseLine);
     const [x, y] = beaconPosition(sensorsAndBeacons, index == 0 ? 20 : 4_000_000);
     return 4_000_000 * x + y;
-  })
+  }),
 );

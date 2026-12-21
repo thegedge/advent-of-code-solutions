@@ -77,7 +77,7 @@ export const solveSystem = (
   c: bigint,
   d: bigint,
   e: bigint,
-  f: bigint
+  f: bigint,
 ): [bigint, bigint] | null => {
   // We can solve this system by rearranging the first equation for x:
   //   x = (c - b * y) / a

@@ -17,14 +17,18 @@ const distance = (a: Coordinate, b: Coordinate) => {
 
 const solve = <T,>(
   coordinateDescriptors: ReturnType<typeof inputMapper>,
-  fn: (circuits: Map<number, number>, selectedCircuits: [Coordinate, Coordinate], iteration: number) => T
+  fn: (
+    circuits: Map<number, number>,
+    selectedCircuits: [Coordinate, Coordinate],
+    iteration: number,
+  ) => T,
 ): T | undefined => {
   const heap = new PriorityQueue(
     pairs(coordinateDescriptors).map(([a, b]) => ({
       distance: distance(a.coords, b.coords),
       coordinates: [a, b],
     })),
-    (a, b) => b.distance - a.distance // reverse the comparison so we pop smaller values first
+    (a, b) => b.distance - a.distance, // reverse the comparison so we pop smaller values first
   );
 
   let circuitId = 0;
@@ -86,7 +90,7 @@ export const solvePart1 = (input: ReturnType<typeof inputMapper>, name: Puzzle["
   });
 };
 
-export const solvePart2 = (input: ReturnType<typeof inputMapper>, name: Puzzle["name"]) => {
+export const solvePart2 = (input: ReturnType<typeof inputMapper>, _name: Puzzle["name"]) => {
   return solve(input, (circuits, selectedCircuits) => {
     if (circuits.size > 1) {
       return undefined;

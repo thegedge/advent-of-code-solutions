@@ -30,10 +30,18 @@ const findAllThreeCliques = ({ nodes, edges }: LAN) => {
   const cliques: string[][] = [];
   for (const nodeA of nodes) {
     for (const nodeB of nodes) {
-      if (nodeB <= nodeA) continue;
+      if (nodeB <= nodeA) {
+        continue;
+      }
       for (const nodeC of nodes) {
-        if (nodeC <= nodeB) continue;
-        if (edges.get(nodeA)!.has(nodeB) && edges.get(nodeA)!.has(nodeC) && edges.get(nodeB)!.has(nodeC)) {
+        if (nodeC <= nodeB) {
+          continue;
+        }
+        if (
+          edges.get(nodeA)!.has(nodeB) &&
+          edges.get(nodeA)!.has(nodeC) &&
+          edges.get(nodeB)!.has(nodeC)
+        ) {
           cliques.push([nodeA, nodeB, nodeC]);
         }
       }
@@ -51,7 +59,9 @@ const expandCliques = ({ nodes, edges }: LAN, cliques: string[][]): string[][] =
       // that applies (i.e., connects to all other nodes in the clique).
       //
       // This dramatically reduces the number of cliques we produce at each step.
-      if (node < clique[clique.length - 1]) continue;
+      if (node < clique[clique.length - 1]) {
+        continue;
+      }
 
       if (clique.every((n) => edges.get(n)!.has(node))) {
         newCliques.push([...clique, node]);

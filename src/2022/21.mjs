@@ -9,7 +9,7 @@ const readMonkeys = (group) => {
       const [name, op] = v.split(": ");
       const num = Number(op);
       return [name, Number.isNaN(num) ? op.split(" ") : num];
-    })
+    }),
   );
 };
 

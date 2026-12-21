@@ -43,8 +43,12 @@ console.log(
   data.split("---\n").map((group) => {
     const lines = group.trim().split("\n");
     const heights = lines.map((line) => line.split("").map(Number));
-    return sum(heights.flatMap((row, rowIndex) => row.map((_, colIndex) => visible(heights, rowIndex, colIndex))));
-  })
+    return sum(
+      heights.flatMap((row, rowIndex) =>
+        row.map((_, colIndex) => visible(heights, rowIndex, colIndex)),
+      ),
+    );
+  }),
 );
 
 // Part 2
@@ -52,6 +56,10 @@ console.log(
   data.split("---\n").map((group) => {
     const lines = group.trim().split("\n");
     const heights = lines.map((line) => line.split("").map(Number));
-    return max(heights.flatMap((row, rowIndex) => row.map((_, colIndex) => scenicScore(heights, rowIndex, colIndex))));
-  })
+    return max(
+      heights.flatMap((row, rowIndex) =>
+        row.map((_, colIndex) => scenicScore(heights, rowIndex, colIndex)),
+      ),
+    );
+  }),
 );

@@ -2,8 +2,6 @@ import { bfs } from "../utils/graphs/bfs.mts";
 import { GridMap } from "../utils/graphs/GridMap.mts";
 import { type Coordinate } from "../utils/graphs/index.mts";
 
-type Node = readonly [...Coordinate, numCheatsLeft: number];
-
 class Racetrack extends GridMap<string> {
   override validCoord(coord: Coordinate): boolean {
     return super.validCoord(coord) && this.valueAt(coord) !== "#";
@@ -63,7 +61,8 @@ const solve = (racetrack: Racetrack, cheatLength: number) => {
 
         // Did we save at least 100 picoseconds?
         const distanceFromStart = shortestDistanceWithoutCheats - distanceFromEnd;
-        const cheatDistance = distanceFromStart + neighbourDistanceFromEnd + Math.abs(rowDelta) + Math.abs(colDelta);
+        const cheatDistance =
+          distanceFromStart + neighbourDistanceFromEnd + Math.abs(rowDelta) + Math.abs(colDelta);
         if (100 + cheatDistance <= shortestDistanceWithoutCheats) {
           count++;
         }

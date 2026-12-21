@@ -14,7 +14,9 @@ class MemorySpace extends GridMap<string> {
 const inputMapper = (data: string, mapSize: number, numBytes: number): MemorySpace => {
   const mapData = range(mapSize).map(() => range(mapSize).map(() => "."));
   data.split("\n").forEach((line, index) => {
-    if (index > numBytes) return;
+    if (index > numBytes) {
+      return;
+    }
     const [col, row] = line.split(",").map((v) => parseInt(v));
     mapData[row][col] = "#";
   });

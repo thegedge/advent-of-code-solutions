@@ -6,7 +6,7 @@ export const inputMapper = (input: string) => {
     input.split("\n").map((line) => {
       const [source, destinations] = line.split(": ");
       return [source, destinations.split(" ")];
-    })
+    }),
   );
 };
 

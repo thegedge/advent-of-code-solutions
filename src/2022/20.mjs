@@ -29,7 +29,7 @@ const move = (array, index, amount) => {
   return array;
 };
 
-const mix = (numbers, original = numbers) => {
+const mix = (numbers, _original = numbers) => {
   const moved = range(numbers.length).map(() => false);
   for (let iter = 0; iter < numbers.length; ++iter) {
     const indexToMove = moved.findIndex((v) => !v);

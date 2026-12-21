@@ -34,7 +34,10 @@ type KeyFunction<F extends (...args: never[]) => any> = (...args: Parameters<F>)
 /**
  * Memoizes the given function.
  */
-export const memoize = <F extends (...args: never[]) => any>(fn: F, keyFn?: KeyFunction<F>): MemoizedFunction<F> => {
+export const memoize = <F extends (...args: never[]) => any>(
+  fn: F,
+  keyFn?: KeyFunction<F>,
+): MemoizedFunction<F> => {
   keyFn ??= (...args: any[]) => JSON.stringify(args);
 
   const cache = new Map<string, ReturnType<F>>();
@@ -49,7 +52,7 @@ export const memoize = <F extends (...args: never[]) => any>(fn: F, keyFn?: KeyF
       cache.set(key, value);
       return value;
     }) as F,
-    { cache }
+    { cache },
   );
 };
 
@@ -62,7 +65,11 @@ export const memoize = <F extends (...args: never[]) => any>(fn: F, keyFn?: KeyF
  *
  * @returns The index of the value in the array, or the index where it should be inserted.
  */
-export const binarySearch = <T,>(array: T[], value: T, compare?: (a: T, b: T) => number): number => {
+export const binarySearch = <T,>(
+  array: T[],
+  value: T,
+  compare?: (a: T, b: T) => number,
+): number => {
   const compareFn = compare ?? ((a: T, b: T) => +a - +b);
 
   let left = 0;
@@ -98,7 +105,7 @@ export const cachedRead = memoize(async (filepath: string, f: () => string | Pro
   const cachePath = `.cache/${filepath}`;
   try {
     return await readFile(cachePath, "utf-8");
-  } catch (error) {
+  } catch {
     const data = await f();
 
     const path = dirname(cachePath);
@@ -122,5 +129,5 @@ export const cachedReadJson = memoize(
     });
     return JSON.parse(value);
   },
-  (filepath, _f) => filepath
+  (filepath, _f) => filepath,
 );

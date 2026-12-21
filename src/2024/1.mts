@@ -10,7 +10,7 @@ export const inputMapper = (data: string) => {
       right.push(b);
       return [left, right];
     },
-    [[0n], [0n]]
+    [[0n], [0n]],
   );
 };
 

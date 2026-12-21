@@ -34,7 +34,11 @@ export const signedPolygonArea = (points: Coordinate[]) => {
  *
  * @returns `true` if the point is inside the rectangle, `false` otherwise.
  */
-export const segmentIntersectsRectangle = ([a, b]: Segment, topLeft: Coordinate, bottomRight: Coordinate) => {
+export const segmentIntersectsRectangle = (
+  [a, b]: Segment,
+  topLeft: Coordinate,
+  bottomRight: Coordinate,
+) => {
   const [startX, startY] = a;
   const [endX, endY] = b;
   const [rectMinX, rectMinY] = topLeft;

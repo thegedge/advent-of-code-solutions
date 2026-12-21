@@ -2,7 +2,14 @@ export const inputMapper = (data: string) => {
   return data.split("\n");
 };
 
-const search = (data: string[], x: number, y: number, deltaX: number, deltaY: number, chars: string[]) => {
+const search = (
+  data: string[],
+  x: number,
+  y: number,
+  deltaX: number,
+  deltaY: number,
+  chars: string[],
+) => {
   for (const char of chars) {
     if (x < 0 || x >= data[0].length || y < 0 || y >= data.length) {
       return false;

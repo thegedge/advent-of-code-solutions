@@ -14,7 +14,7 @@ export const solvePart1 = (data: ReturnType<typeof inputMapper>) => {
       const last = line.match(LAST_DIGIT_REGEX)![1];
       return BigInt(first + last);
     });
-  } catch (_error) {
+  } catch {
     // Second test example has a line with no numbers
     return null;
   }

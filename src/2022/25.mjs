@@ -59,7 +59,7 @@ data
 // Part 2
 data
   .split("\n---\n")
-  .map((group) => {
+  .map((_group) => {
     //
   })
   .forEach((v) => console.log(v));

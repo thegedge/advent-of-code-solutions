@@ -46,7 +46,7 @@ console.log(
       });
       return seen;
     }, new Set()).size;
-  })
+  }),
 );
 
 // Part 2
@@ -62,5 +62,5 @@ console.log(
       });
       return seen;
     }, new Set()).size;
-  })
+  }),
 );

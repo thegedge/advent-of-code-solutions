@@ -10,19 +10,17 @@ import {
 
 /**
  * A map backed by a two-dimensional array.
- *
- * By default,
  */
 export class GridMap<T> implements Graph<T, Coordinate, number> {
   static fromDimensions<T>(
     width: number,
     height: number,
     defaultValue: T,
-    neighbourFunction?: NeighbourFunction<Coordinate>
+    neighbourFunction?: NeighbourFunction<Coordinate>,
   ) {
     return new GridMap(
       arrayOf(height, () => arrayOf(width, defaultValue)),
-      neighbourFunction
+      neighbourFunction,
     );
   }
 
@@ -63,7 +61,7 @@ export class GridMap<T> implements Graph<T, Coordinate, number> {
     return dist;
   }
 
-  neighbours(coord: Coordinate): Coordinate[] {
+  neighbours(coord: Coordinate): readonly Coordinate[] {
     return this.neighbourFunction(coord).filter((c) => this.validCoord(c));
   }
 

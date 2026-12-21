@@ -9,12 +9,16 @@ export class GridShape {
   #bigints: bigint[];
 
   static fromString(string: string) {
-    return new GridShape(string.split("\n").map((line) => line.split("").map((char) => char === "#")));
+    return new GridShape(
+      string.split("\n").map((line) => line.split("").map((char) => char === "#")),
+    );
   }
 
   constructor(mask: readonly (readonly boolean[])[]) {
     this.#mask = mask;
-    this.#bigints = mask.map((row) => row.reduce((acc, cell) => (acc << 1n) | (cell ? 1n : 0n), 0n));
+    this.#bigints = mask.map((row) =>
+      row.reduce((acc, cell) => (acc << 1n) | (cell ? 1n : 0n), 0n),
+    );
   }
 
   get coveredArea() {

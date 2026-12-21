@@ -21,7 +21,7 @@ export const inputMapper = (data: string) => {
 const countAntinodes = (
   { positions, mapData }: ReturnType<typeof inputMapper>,
   iterations: number,
-  countNodes = false
+  countNodes = false,
 ) => {
   const antiNodes = new Set<string>();
   for (const [_node, locations] of Object.entries(positions)) {

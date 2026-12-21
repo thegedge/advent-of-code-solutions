@@ -107,7 +107,7 @@ const jokerReplacement = (hand: Bid["hand"]): keyof typeof CARD_STRENGTHS2 | nul
 
   const counts = sortBy(
     Array.from(countBy(hand, (v) => v).entries()),
-    (v) => 20 * v[1] + CARD_STRENGTHS2[v[0]]
+    (v) => 20 * v[1] + CARD_STRENGTHS2[v[0]],
   ).reverse();
 
   const highest = maxBy(hand, (c) => CARD_STRENGTHS2[c])!;

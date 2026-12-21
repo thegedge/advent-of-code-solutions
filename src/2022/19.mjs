@@ -12,8 +12,8 @@ const howManyCanBeMade = (blueprint, materials, robots) => {
     Math.min(
       blueprint[0] == 0 ? Number.POSITIVE_INFINITY : (materials[0] - robots[0]) / blueprint[0],
       blueprint[1] == 0 ? Number.POSITIVE_INFINITY : (materials[1] - robots[1]) / blueprint[1],
-      blueprint[2] == 0 ? Number.POSITIVE_INFINITY : (materials[2] - robots[2]) / blueprint[2]
-    )
+      blueprint[2] == 0 ? Number.POSITIVE_INFINITY : (materials[2] - robots[2]) / blueprint[2],
+    ),
   );
 };
 
@@ -35,7 +35,7 @@ class Simulation {
 
     this.maxAcrossBlueprints = this.blueprints.reduce(
       (maxes, blueprint) => blueprint.map((v, index) => Math.max(v, maxes[index])),
-      [0, 0, 0, Number.POSITIVE_INFINITY]
+      [0, 0, 0, Number.POSITIVE_INFINITY],
     );
   }
 
@@ -47,18 +47,26 @@ class Simulation {
 
     // Suppose we could make a geode bot every minute from now on, how many geodes could be made? If that's less than the
     // current max value, no need to go further. Hence the above condition.
-    if (this.materials[3] + (time + 1) * this.robots[3] + time * (time - 1) * 0.5 < this.currentMax) {
+    if (
+      this.materials[3] + (time + 1) * this.robots[3] + time * (time - 1) * 0.5 <
+      this.currentMax
+    ) {
       return this.currentMax;
     }
 
     add(this.materials, this.robots);
     try {
-      const counts = this.blueprints.map((blueprint) => howManyCanBeMade(blueprint, this.materials, this.robots));
+      const counts = this.blueprints.map((blueprint) =>
+        howManyCanBeMade(blueprint, this.materials, this.robots),
+      );
 
       let wait = false;
       this.blueprints.forEach((blueprint, index) => {
         // We've already maxed out on this robot, don't make more
-        if (this.materials[index] + time * this.robots[index] > this.maxAcrossBlueprints[index] * time) {
+        if (
+          this.materials[index] + time * this.robots[index] >
+          this.maxAcrossBlueprints[index] * time
+        ) {
           return;
         }
 
@@ -106,7 +114,9 @@ data
   .map((group) => {
     return sum(
       group.split("\n").map((blueprint, index) => {
-        const [oreOre, clayOre, obsOre, obsClay, geodeOre, geodeObs] = REGEX.exec(blueprint).slice(1).map(Number);
+        const [oreOre, clayOre, obsOre, obsClay, geodeOre, geodeObs] = REGEX.exec(blueprint)
+          .slice(1)
+          .map(Number);
         return (
           (index + 1) *
           new Simulation([
@@ -116,7 +126,7 @@ data
             [geodeOre, 0, geodeObs, 0],
           ]).run(24)
         );
-      })
+      }),
     );
   })
   .forEach((v) => console.log(v));
@@ -126,8 +136,10 @@ data
   .split("\n---\n")
   .map((group) => {
     return take(group.split("\n"), 3)
-      .map((blueprint, index) => {
-        const [oreOre, clayOre, obsOre, obsClay, geodeOre, geodeObs] = REGEX.exec(blueprint).slice(1).map(Number);
+      .map((blueprint, _index) => {
+        const [oreOre, clayOre, obsOre, obsClay, geodeOre, geodeObs] = REGEX.exec(blueprint)
+          .slice(1)
+          .map(Number);
         return new Simulation([
           [oreOre, 0, 0, 0],
           [clayOre, 0, 0, 0],

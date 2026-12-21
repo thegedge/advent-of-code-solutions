@@ -35,7 +35,7 @@ export interface Graph<ValueT, NodeT, KeyT extends Primitive = Primitive, Distan
   /**
    * Get the valid neighbours for a given node
    */
-  neighbours(node: NodeT): NodeT[];
+  neighbours(node: NodeT): readonly NodeT[];
 }
 
 export const NORTH = 0;
@@ -149,10 +149,17 @@ export const withinBounds = (data: unknown[][], [row, col]: Coordinate) => {
  */
 export const dumpMapData = <T,>(
   data: T[][],
-  options?: { columnSeparator?: string; empty?: string; stringify?: (v: T) => string }
+  options?: {
+    columnSeparator?: string;
+    empty?: string;
+    stringify?: (v: T) => string;
+  },
 ) => {
   const { columnSeparator = "", empty = ".", stringify = String } = options ?? {};
-  return data.map((row) => row.map((v) => (v == null ? empty : stringify(v))).join(columnSeparator)).join("\n");
+
+  return data
+    .map((row) => row.map((v) => (v == null ? empty : stringify(v))).join(columnSeparator))
+    .join("\n");
 };
 
 type Run = [start: number, length: number];

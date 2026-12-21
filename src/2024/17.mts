@@ -9,7 +9,7 @@ export const inputMapper = (data: string) => {
       registers.split("\n").map((register) => {
         const [, name, value] = REGISTER_REGEX.exec(register)!;
         return [name, BigInt(value)];
-      })
+      }),
     ),
     instructions: instructions
       .split(" ")[1]

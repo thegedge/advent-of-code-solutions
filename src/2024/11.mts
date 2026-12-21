@@ -20,7 +20,9 @@ const blink = memoize((blinks: number, num: bigint): bigint => {
   const snum = String(num);
   if (snum.length % 2 == 0) {
     const half = Math.ceil(snum.length / 2);
-    return blink(blinks - 1, BigInt(snum.slice(0, half))) + blink(blinks - 1, BigInt(snum.slice(half)));
+    return (
+      blink(blinks - 1, BigInt(snum.slice(0, half))) + blink(blinks - 1, BigInt(snum.slice(half)))
+    );
   }
 
   return blink(blinks - 1, num * 2024n);

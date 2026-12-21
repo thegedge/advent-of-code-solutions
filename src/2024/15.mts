@@ -173,8 +173,8 @@ export const solvePart2 = ({ map: inputMap, movements }: ReturnType<typeof input
         } else {
           return ["@", "."];
         }
-      })
-    )
+      }),
+    ),
   );
   let [y, x] = map.findCoords("@")[0];
 

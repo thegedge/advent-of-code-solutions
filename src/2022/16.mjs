@@ -3,7 +3,8 @@ import fs from "node:fs/promises";
 
 const data = await fs.readFile("./16.in", "utf8");
 
-const regex = /Valve (?<name>\w+) has flow rate=(?<rate>\d+); tunnels? leads? to valves? (?<tunnels>[A-Z, ]+)/;
+const regex =
+  /Valve (?<name>\w+) has flow rate=(?<rate>\d+); tunnels? leads? to valves? (?<tunnels>[A-Z, ]+)/;
 
 const readValves = (scenario) => {
   const entries = [];
@@ -82,7 +83,10 @@ const solve1 = (valves, visit = 0, rate = 0, time = 30) => {
       // If not open, and this valve can produce flow, open and then travel
       if (!valve.open && valve.rate > 0) {
         valve.open = true;
-        best = Math.max(best, solve1(valves, tunnel.valve, rate + (time - 1) * valve.rate, time - 2));
+        best = Math.max(
+          best,
+          solve1(valves, tunnel.valve, rate + (time - 1) * valve.rate, time - 2),
+        );
         valve.open = false;
       }
     }
@@ -95,7 +99,7 @@ const solve1 = (valves, visit = 0, rate = 0, time = 30) => {
 // All pairs shortest path (see https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
 const floyd_warshall = (valves) => {
   const n = valves.length;
-  const dist = new Array(n * n);
+  const dist = Array.from({ length: n * n });
   dist.fill(Number.POSITIVE_INFINITY);
 
   for (const { index, tunnels } of valves) {
@@ -115,7 +119,7 @@ const floyd_warshall = (valves) => {
   }
 
   for (const valve of valves) {
-    valve.distances = new Array(n);
+    valve.distances = Array.from({ length: n });
     for (let i = 0; i < n; ++i) {
       valve.distances[i] = dist[valve.index + n * i];
     }
@@ -201,7 +205,7 @@ console.log(
   data.split("\n---\n").map((group) => {
     const valves = readValves(group);
     return solve(valves, 30, 1);
-  })
+  }),
 );
 
 // Part 2
@@ -209,5 +213,5 @@ console.log(
   data.split("\n---\n").map((group) => {
     const valves = readValves(group);
     return solve(valves, 26, 2);
-  })
+  }),
 );

@@ -24,7 +24,7 @@ class Line {
     return inRange(x, this.x1, this.x2 + 1) && inRange(y, this.y1, this.y2 + 1);
   }
 
-  dumpChar(x, y) {
+  dumpChar(_x, _y) {
     return "#";
   }
 }
@@ -34,7 +34,9 @@ class ObstructionMap {
 
   fallPoint(x, y) {
     if (x in this.map) {
-      const nearest = min(Object.keys(this.map[x]).map((v) => (y < v ? +v : Number.POSITIVE_INFINITY)));
+      const nearest = min(
+        Object.keys(this.map[x]).map((v) => (y < v ? +v : Number.POSITIVE_INFINITY)),
+      );
       if (Number.isFinite(nearest)) {
         return nearest - 1;
       }
@@ -58,11 +60,14 @@ class ObstructionMap {
 const readRocks = (group) => {
   return group.split("\n").flatMap((line) => {
     const points = line.split(" -> ").map((v) => v.split(",").map(Number));
-    return range(1, points.length).map((i) => new Line(points[i - 1][0], points[i - 1][1], points[i][0], points[i][1]));
+    return range(1, points.length).map(
+      (i) => new Line(points[i - 1][0], points[i - 1][1], points[i][0], points[i][1]),
+    );
   });
 };
 
-const fall = (obstructions, x, y) => min(obstructions.map((o) => o.fallPoint(x, y)).filter((y) => y !== undefined));
+const fall = (obstructions, x, y) =>
+  min(obstructions.map((o) => o.fallPoint(x, y)).filter((y) => y !== undefined));
 
 // `Array#some` likely lends itself to this being super slow, and some kind of look-up table would perform MUCH better
 const simulate = (obstructions) => {
@@ -138,7 +143,7 @@ console.log(
     }
 
     return grains;
-  })
+  }),
 );
 
 // Part 2
@@ -171,5 +176,5 @@ console.log(
     }
 
     return grains;
-  })
+  }),
 );

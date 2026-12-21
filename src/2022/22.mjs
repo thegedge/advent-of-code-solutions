@@ -53,7 +53,7 @@ const regularWrappingPositions = (map) => {
 const cubeWrappingPositions = (map) => {
   const faceSize = map.length / (map.length > map[0].length ? 4 : 3);
   const smallMap = chunk(map, faceSize).map((row) =>
-    chunk(row[0], faceSize).map((clump) => (clump[0] == " " ? " " : "."))
+    chunk(row[0], faceSize).map((clump) => (clump[0] == " " ? " " : ".")),
   );
 
   /**
@@ -63,7 +63,7 @@ const cubeWrappingPositions = (map) => {
    */
   const transformations = [
     // Rotations (computed using a 2d rotation matrix with 0, 90, 180, and 270° angles.)
-    (x, y, max = 0) => [x, y], // no rotation
+    (x, y, _max = 0) => [x, y], // no rotation
     (x, y, max = 0) => [max - y, x],
     (x, y, max = 0) => [max - x, max - y],
     (x, y, max = 0) => [y, max - x],
@@ -139,7 +139,9 @@ const cubeWrappingPositions = (map) => {
     }
 
     // Find the transforms that makes it so our current direction is going up (i.e., deltaX = 0, deltaY = 0)
-    const transforms = transformations.filter((rotation) => isEqual(rotation(deltaX, deltaY), [0, -1]));
+    const transforms = transformations.filter((rotation) =>
+      isEqual(rotation(deltaX, deltaY), [0, -1]),
+    );
     deltaX = 0;
     deltaY = -1;
 
@@ -178,8 +180,8 @@ const cubeWrappingPositions = (map) => {
               newY,
               ...rotation(deltaX, deltaY),
             ].map((v) => String(v).padStart(2, " ")),
-            2
-          ).join("  ")
+            2,
+          ).join("  "),
         );
 
         return [newX, newY, ...rotation(deltaX, deltaY)];
@@ -193,7 +195,7 @@ const cubeWrappingPositions = (map) => {
 
 const processMap = (map, wrapper) => {
   // newMap[y][x] = [positions reachable moving... right, down, left, up]
-  const newMap = map.map((row) => new Array(row.length));
+  const newMap = map.map((row) => Array.from({ length: row.length }));
   for (let y = 0; y < map.length; ++y) {
     const row = map[y];
     for (let x = 0; x < row.length; ++x) {
@@ -223,8 +225,6 @@ const read = (group) => {
   return [map.split("\n"), directions];
 };
 
-const DIRECTIONS_REGEX = /(\d+)([RL])?/g;
-
 const simulate = (map, directions) => {
   let direction = 0;
   let x = map[0].findIndex((v) => v != undefined);
@@ -239,7 +239,9 @@ const simulate = (map, directions) => {
     }
 
     [x, y] = positions[amount];
-    if (turn) direction = mod(direction + (turn == "R" ? 1 : -1), 4);
+    if (turn) {
+      direction = mod(direction + (turn == "R" ? 1 : -1), 4);
+    }
   }
 
   return direction + (x + 1) * 4 + (y + 1) * 1000;
@@ -272,8 +274,10 @@ const simulate = (map, directions) => {
 data
   .split("\n---\n")
   .map((group, index) => {
-    if (index != 0) return "";
-    const [map, directions] = read(group);
+    if (index != 0) {
+      return "";
+    }
+    const [map] = read(group);
     findPositions(map, 2, 5, 3, cubeWrappingPositions(map));
   })
   .forEach((v) => console.log(v));

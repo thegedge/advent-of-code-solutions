@@ -10,7 +10,7 @@ export const inputMapper = (data: string) => {
         const [name, neighbours] = line.split("=");
         const [L, R] = neighbours.trim().slice(1, -1).split(", ");
         return [name.trim(), [L, R]];
-      })
+      }),
     ),
   };
 };

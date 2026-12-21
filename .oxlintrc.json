@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+
+  "plugins": ["oxc", "typescript", "import", "unicorn"],
+  "rules": {
+    "curly": ["error", "all"],
+    "func-style": ["error", "expression"],
+    "typescript/no-floating-promises": [
+      "error",
+      {
+        "ignoreVoid": false
+      }
+    ],
+    "typescript/restrict-template-expressions": [
+      "error",
+      {
+        "allowNever": true
+      }
+    ]
+  },
+  "env": {
+    "esnext": true
+  },
+  "ignorePatterns": ["**/node_modules/**", "**/tmp/**", "**/dist/**", ".direnv/**"],
+  "overrides": [
+    {
+      "files": ["src/{2022,2023,2024,2025}/**"],
+      "rules": {
+        "func-style": "off"
+      }
+    },
+    {
+      "files": ["src/2022/**"],
+      "rules": {
+        "no-eval": "off",
+        "no-unused-vars": "off"
+      }
+    }
+  ]
+}

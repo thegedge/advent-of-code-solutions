@@ -29,10 +29,10 @@ console.log(
           return [newX, newCycle, value];
         }
       },
-      [1, 0, 0]
+      [1, 0, 0],
     );
     return signal;
-  })
+  }),
 );
 
 // Part 2
@@ -50,7 +50,7 @@ data
         });
         return [newX, newCycle, screen];
       },
-      [1, 0, ""]
+      [1, 0, ""],
     );
     return chunk(screen, stride)
       .map((v) => v.join(""))

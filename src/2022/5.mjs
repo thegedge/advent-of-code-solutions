@@ -5,7 +5,9 @@ const transpose = (arr) => arr[0].map((_, i) => arr.map((row) => row[i]));
 
 const parseStackLine = (line) => chunk(line, 4).map((s) => s.join("").trim()[1] ?? "");
 const parseStacks = (lines) =>
-  transpose(dropRight(lines, 1).map((line) => parseStackLine(line))).map((stack) => stack.filter((v) => v != ""));
+  transpose(dropRight(lines, 1).map((line) => parseStackLine(line))).map((stack) =>
+    stack.filter((v) => v != ""),
+  );
 
 const apply9000 = (stacks, procedure) => {
   const [_, amount, from, to] = procedure.match(/move (\d+) from (\d+) to (\d+)/).map(Number);
@@ -30,7 +32,7 @@ console.log(
     const stacks = parseStacks(stacksString.split("\n"));
     const result = procedures.trim().split("\n").reduce(apply9000, stacks);
     return result.map((stack) => stack[0]).join("");
-  })
+  }),
 );
 
 // Part 2
@@ -40,5 +42,5 @@ console.log(
     const stacks = parseStacks(stacksString.split("\n"));
     const result = procedures.trim().split("\n").reduce(apply9001, stacks);
     return result.map((stack) => stack[0]).join("");
-  })
+  }),
 );

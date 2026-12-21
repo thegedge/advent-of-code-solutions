@@ -79,7 +79,7 @@ export const solvePart1 = (map: ReturnType<typeof inputMapper>) => {
       source,
       destination: [...dest, dir],
       paths: "any",
-    })
+    }),
   );
 
   return Math.min(...results.map((result) => result[0]));
@@ -96,7 +96,7 @@ export const solvePart2 = (map: ReturnType<typeof inputMapper>) => {
       source,
       destination: [...dest, dir],
       paths: "all",
-    })
+    }),
   );
 
   const nodes = new Set<number>();

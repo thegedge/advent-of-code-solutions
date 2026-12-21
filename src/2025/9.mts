@@ -3,8 +3,12 @@ import { maxOf, pairs } from "../utils/collections.mts";
 import { segmentIntersectsRectangle, type Coordinate } from "../utils/math/geometry.mts";
 
 export const inputMapper = (input: string) => {
-  const points = input.split("\n").map((line) => line.split(",").map((v) => Number(v) - 1) as unknown as Coordinate);
-  const segments = points.map((p, i) => [p, points[(i + 1) % points.length]] as [Coordinate, Coordinate]);
+  const points = input
+    .split("\n")
+    .map((line) => line.split(",").map((v) => Number(v) - 1) as unknown as Coordinate);
+  const segments = points.map(
+    (p, i) => [p, points[(i + 1) % points.length]] as [Coordinate, Coordinate],
+  );
   return { points, segments };
 };
 
@@ -15,7 +19,10 @@ export const solvePart1 = ({ points }: ReturnType<typeof inputMapper>) => {
   });
 };
 
-export const solvePart2 = ({ points, segments }: ReturnType<typeof inputMapper>, name: Puzzle["name"]) => {
+export const solvePart2 = (
+  { points, segments }: ReturnType<typeof inputMapper>,
+  _name: Puzzle["name"],
+) => {
   let max = 0;
   for (const [a, b] of pairs(points)) {
     const area = rectangularArea(a, b);
@@ -30,7 +37,11 @@ export const solvePart2 = ({ points, segments }: ReturnType<typeof inputMapper>,
     const rectMaxY = Math.max(a[1], b[1]);
 
     // Only consider rectangles that
-    if (!segments.some((segment) => segmentIntersectsRectangle(segment, [rectMinX, rectMinY], [rectMaxX, rectMaxY]))) {
+    if (
+      !segments.some((segment) =>
+        segmentIntersectsRectangle(segment, [rectMinX, rectMinY], [rectMaxX, rectMaxY]),
+      )
+    ) {
       max = area;
     }
   }

@@ -26,21 +26,40 @@ export const inputMapper = (data: string) => {
 
 export const solvePart1 = (map: ReturnType<typeof inputMapper>) => {
   // Preprocess: fill in cells near a part
-  const nearPartMap: boolean[][] = map.map((row) => new Array(row.length).fill(false));
+  const nearPartMap: boolean[][] = map.map((row) =>
+    Array.from<boolean>({ length: row.length }).fill(false),
+  );
+
   map.forEach((row, rowIndex) => {
     row.forEach((cell, colIndex) => {
       switch (classify(cell)) {
         case "gear":
         case "part": {
           nearPartMap[rowIndex][colIndex] = true;
-          if (colIndex > 0) nearPartMap[rowIndex][colIndex - 1] = true;
-          if (colIndex < row.length - 1) nearPartMap[rowIndex][colIndex + 1] = true;
-          if (rowIndex > 0) nearPartMap[rowIndex - 1][colIndex] = true;
-          if (rowIndex < map.length - 1) nearPartMap[rowIndex + 1][colIndex] = true;
-          if (rowIndex > 0 && colIndex > 0) nearPartMap[rowIndex - 1][colIndex - 1] = true;
-          if (rowIndex < map.length - 1 && colIndex > 0) nearPartMap[rowIndex + 1][colIndex - 1] = true;
-          if (rowIndex > 0 && colIndex < row.length - 1) nearPartMap[rowIndex - 1][colIndex + 1] = true;
-          if (rowIndex < map.length - 1 && colIndex < row.length - 1) nearPartMap[rowIndex + 1][colIndex + 1] = true;
+          if (colIndex > 0) {
+            nearPartMap[rowIndex][colIndex - 1] = true;
+          }
+          if (colIndex < row.length - 1) {
+            nearPartMap[rowIndex][colIndex + 1] = true;
+          }
+          if (rowIndex > 0) {
+            nearPartMap[rowIndex - 1][colIndex] = true;
+          }
+          if (rowIndex < map.length - 1) {
+            nearPartMap[rowIndex + 1][colIndex] = true;
+          }
+          if (rowIndex > 0 && colIndex > 0) {
+            nearPartMap[rowIndex - 1][colIndex - 1] = true;
+          }
+          if (rowIndex < map.length - 1 && colIndex > 0) {
+            nearPartMap[rowIndex + 1][colIndex - 1] = true;
+          }
+          if (rowIndex > 0 && colIndex < row.length - 1) {
+            nearPartMap[rowIndex - 1][colIndex + 1] = true;
+          }
+          if (rowIndex < map.length - 1 && colIndex < row.length - 1) {
+            nearPartMap[rowIndex + 1][colIndex + 1] = true;
+          }
         }
       }
     });
@@ -87,7 +106,7 @@ export const solvePart2 = (map: ReturnType<typeof inputMapper>) => {
   // Preprocess: label cells with the number of parts around them
   const nearbyPartMap: Array<bigint>[][] = map.map((row) => row.map((_cell) => []));
   map.forEach((row, rowIndex) => {
-    for (let colIndex = 0; colIndex < row.length; ) {
+    for (let colIndex = 0; colIndex < row.length;) {
       switch (classify(map[rowIndex][colIndex])) {
         case "digit": {
           let partNumber = "";

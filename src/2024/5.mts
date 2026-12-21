@@ -29,7 +29,9 @@ const pagesInWrongOrder = (orderingMap: Record<string, number[]>, update: number
 
 export const solvePart1 = ([orderingMap, updates]: ReturnType<typeof inputMapper>) => {
   return sumOf(updates, (update) => {
-    return pagesInWrongOrder(orderingMap, update) === true ? update[Math.floor(update.length / 2)] : 0;
+    return pagesInWrongOrder(orderingMap, update) === true
+      ? update[Math.floor(update.length / 2)]
+      : 0;
   });
 };
 

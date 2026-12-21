@@ -72,7 +72,7 @@ console.log(
     const data = readMap(scenario);
     solve(data);
     return -data.map[data.start[0]][data.start[1]];
-  })
+  }),
 );
 
 // Part 2
@@ -80,11 +80,13 @@ console.log(
   data.split("\n---\n").map((scenario) => {
     const data = readMap(scenario);
     const potentialStarts = data.map.flatMap((row, rowIndex) =>
-      compact(row.map((height, colIndex) => (height == 1 ? [rowIndex, colIndex] : undefined)))
+      compact(row.map((height, colIndex) => (height == 1 ? [rowIndex, colIndex] : undefined))),
     );
     solve(data);
     return min(
-      potentialStarts.map(([row, col]) => (data.map[row][col] < 0 ? -data.map[row][col] : Number.POSITIVE_INFINITY))
+      potentialStarts.map(([row, col]) =>
+        data.map[row][col] < 0 ? -data.map[row][col] : Number.POSITIVE_INFINITY,
+      ),
     );
-  })
+  }),
 );

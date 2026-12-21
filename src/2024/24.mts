@@ -7,7 +7,7 @@ export const inputMapper = (data: string) => {
       inputs.split("\n").map((line) => {
         const [a, b] = line.split(": ");
         return [a, parseInt(b)];
-      })
+      }),
     ) as Record<string, number>,
     gates: gates.split("\n").map((line) => {
       const [a, op, b, _arrow, output] = line.split(" ");
@@ -154,7 +154,11 @@ export const solvePart2 = ({ inputs, gates }: ReturnType<typeof inputMapper>) =>
         badGateIndexes.push(index);
       }
     } else {
-      if (!(a.startsWith("x") && b.startsWith("y")) && !(a.startsWith("y") && b.startsWith("x")) && op == "XOR") {
+      if (
+        !(a.startsWith("x") && b.startsWith("y")) &&
+        !(a.startsWith("y") && b.startsWith("x")) &&
+        op == "XOR"
+      ) {
         badGateIndexes.push(index);
       }
     }

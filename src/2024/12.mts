@@ -103,7 +103,7 @@ const floodFillSides = (garden: Garden, coord: Coordinate) => {
     },
   });
 
-  const processed = garden.data.map((row) => row.map((_) => false));
+  const processed = garden.data.map((row) => row.map((__) => false));
 
   // Null out the plot that we just found so a future `floodFill` call won't include it
   visited.forEach((_distance, key) => {
@@ -117,7 +117,8 @@ const floodFillSides = (garden: Garden, coord: Coordinate) => {
   // See `countDistinctVerticalSides` for more information on how we count distinct vertical sides for a plot found
   // by the flood fill algorithm. We also need to count the horizontal sides too, but instead of writing a completely
   // new function just for that, we can just transpose the plot and now horizontal sides becomes vertical ones!
-  const sides = countDistinctVerticalSides(processed) + countDistinctVerticalSides(transpose(processed));
+  const sides =
+    countDistinctVerticalSides(processed) + countDistinctVerticalSides(transpose(processed));
 
   return { area, sides };
 };

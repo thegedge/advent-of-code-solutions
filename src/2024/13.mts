@@ -23,7 +23,14 @@ export const solvePart1 = (data: ReturnType<typeof inputMapper>) => {
 
 export const solvePart2 = (data: ReturnType<typeof inputMapper>) => {
   return sumOf(data, ({ a, b, prize }) => {
-    const [j, k] = solveSystem(a.x, b.x, 10000000000000n + prize.x, a.y, b.y, 10000000000000n + prize.y) || [0n, 0n];
+    const [j, k] = solveSystem(
+      a.x,
+      b.x,
+      10000000000000n + prize.x,
+      a.y,
+      b.y,
+      10000000000000n + prize.y,
+    ) || [0n, 0n];
     return 3n * j + k;
   });
 };

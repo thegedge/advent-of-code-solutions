@@ -1,4 +1,5 @@
 import { solve } from "yalps";
+
 import { arrayOf, sumOf } from "../utils/collections.mts";
 
 export const inputMapper = (input: string) => {
@@ -12,7 +13,7 @@ export const inputMapper = (input: string) => {
           .slice(1, -1)
           .split(",")
           .map((v) => Number(v))
-          .sort()
+          .sort(),
       );
 
       return {
@@ -20,7 +21,9 @@ export const inputMapper = (input: string) => {
         numLights,
 
         // The initial state of the lights as a bit mask.
-        initialLights: match!.groups!.lights.split("").reduce((acc, ch) => (acc << 1) | (ch === "#" ? 1 : 0), 0),
+        initialLights: match!
+          .groups!.lights.split("")
+          .reduce((acc, ch) => (acc << 1) | (ch === "#" ? 1 : 0), 0),
 
         // These are bit masks that you can use to toggle a light state (via XOR)
         buttons: buttons.map((button) => ({
@@ -60,7 +63,7 @@ export const solvePart1 = (input: ReturnType<typeof inputMapper>) => {
   return sumOf(input, (item) => {
     const graph = lightGraph(
       item.numLights,
-      item.buttons.map((b) => b.mask)
+      item.buttons.map((b) => b.mask),
     );
     return graph[item.initialLights];
   });
@@ -86,7 +89,7 @@ export const solvePart2 = (input: ReturnType<typeof inputMapper>) => {
   //    A * x = number of times we would have adjusted the joltage for each light
   //         >= the joltage requirements, as specified in b
   //
-  return sumOf(input, (item, index) => {
+  return sumOf(input, (item, _index) => {
     const solution = solve({
       direction: "minimize",
       objective: "weight",
@@ -96,7 +99,7 @@ export const solvePart2 = (input: ReturnType<typeof inputMapper>) => {
           //
           `light${index}`,
           { equal: v },
-        ])
+        ]),
       ),
       variables: Object.fromEntries(
         item.buttons.map(({ numbers }, index) => [
@@ -105,9 +108,9 @@ export const solvePart2 = (input: ReturnType<typeof inputMapper>) => {
             item.reqs
               //
               .map((_, index) => [`light${index}`, numbers.includes(index) ? 1 : 0])
-              .concat([["weight", 1]])
+              .concat([["weight", 1]]),
           ),
-        ])
+        ]),
       ),
     });
 

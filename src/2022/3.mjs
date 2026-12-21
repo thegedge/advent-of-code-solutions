@@ -15,11 +15,14 @@ console.log(
     sum(
       group.split("\n").map((line) => {
         const n = line.length;
-        const overlap = intersection(line.substring(0, n / 2).split(""), line.substring(n / 2).split(""));
+        const overlap = intersection(
+          line.substring(0, n / 2).split(""),
+          line.substring(n / 2).split(""),
+        );
         return priority(overlap[0]);
-      })
-    )
-  )
+      }),
+    ),
+  ),
 );
 
 // Part 2
@@ -29,7 +32,7 @@ console.log(
       chunk(group.split("\n"), 3).map(([a, b, c]) => {
         const overlap = intersection(a.split(""), b.split(""), c.split(""));
         return priority(overlap[0]);
-      })
-    )
-  )
+      }),
+    ),
+  ),
 );

@@ -41,7 +41,9 @@ export const solvePart2 = (data: ReturnType<typeof inputMapper>) => {
       .toArray();
 
     prices.forEach((v, index) => {
-      if (index < 4) return;
+      if (index < 4) {
+        return;
+      }
 
       const a = prices[index - 4];
       const b = prices[index - 3];

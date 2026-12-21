@@ -63,13 +63,9 @@ const allNums = (
 };
 
 export const solvePart1 = (input: ReturnType<typeof inputMapper>) => {
-  return sum(
-    allNums(input, { maxPresses: 3, digitCap: Number.POSITIVE_INFINITY }),
-  );
+  return sum(allNums(input, { maxPresses: 3, digitCap: Number.POSITIVE_INFINITY }));
 };
 
 export const solvePart2 = (input: ReturnType<typeof inputMapper>) => {
-  return sum(
-    allNums(input, { maxPresses: Number.POSITIVE_INFINITY, digitCap: 4 }),
-  );
+  return sum(allNums(input, { maxPresses: Number.POSITIVE_INFINITY, digitCap: 4 }));
 };

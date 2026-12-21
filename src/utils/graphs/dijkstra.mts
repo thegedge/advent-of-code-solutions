@@ -7,7 +7,7 @@ export function dijkstra<ValueT, NodeT, KeyT extends Primitive>(
     source: NodeT;
     destination: NodeT;
     paths?: undefined;
-  }
+  },
 ): number;
 export function dijkstra<ValueT, NodeT, KeyT extends Primitive>(
   map: Graph<ValueT, NodeT, KeyT, number>,
@@ -15,7 +15,7 @@ export function dijkstra<ValueT, NodeT, KeyT extends Primitive>(
     source: NodeT;
     destination: NodeT;
     paths: "all";
-  }
+  },
 ): [number, NodeT[][]];
 export function dijkstra<ValueT, NodeT, KeyT extends Primitive>(
   map: Graph<ValueT, NodeT, KeyT, number>,
@@ -23,7 +23,7 @@ export function dijkstra<ValueT, NodeT, KeyT extends Primitive>(
     source: NodeT;
     destination: NodeT;
     paths: "any";
-  }
+  },
 ): [number, NodeT[]];
 /**
  * Dijkstra's algorithm to compute the shortest path between two nodes in a graph.
@@ -49,7 +49,7 @@ export function dijkstra<ValueT, NodeT, KeyT extends Primitive>(
      * If `all`, find and return all shortest path between the source and destination.
      */
     paths?: "any" | "all";
-  }
+  },
 ): number | [number, NodeT[] | NodeT[][]] {
   const queue = new PriorityQueue((a: [NodeT, number], b: [NodeT, number]) => {
     return a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0;

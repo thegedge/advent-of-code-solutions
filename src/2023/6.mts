@@ -6,7 +6,10 @@ export const inputMapper = (data: string): [times: string, distances: string] =>
 };
 
 const mapDataForPart1 = ([times, distances]: ReturnType<typeof inputMapper>) => {
-  return zip(times.trim().split(/ +/).slice(1).map(Number), distances.trim().split(/ +/).slice(1).map(Number));
+  return zip(
+    times.trim().split(/ +/).slice(1).map(Number),
+    distances.trim().split(/ +/).slice(1).map(Number),
+  );
 };
 
 const mapDataForPart2 = ([times, distances]: ReturnType<typeof inputMapper>) => {

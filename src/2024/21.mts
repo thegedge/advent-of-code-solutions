@@ -85,11 +85,15 @@ class System implements Graph<string, SystemNode, bigint, number> {
   }
 
   valueAt(node: SystemNode): string {
-    return this.keypad.valueAt(node[0]) + this.directions.valueAt(node[1]) + this.directions.valueAt(node[2]);
+    return (
+      this.keypad.valueAt(node[0]) +
+      this.directions.valueAt(node[1]) +
+      this.directions.valueAt(node[2])
+    );
   }
 
   nodeFor(key: bigint): SystemNode {
-    const result = new Array<Coordinate>(this.numDirPads + 1) as SystemNode;
+    const result = Array.from({ length: this.numDirPads + 1 }) as SystemNode;
     for (let i = this.numDirPads; i > 0; --i) {
       result[i] = this.directions.nodeFor(Number(key & 0b111n));
       key >>= 3n;
@@ -102,8 +106,12 @@ class System implements Graph<string, SystemNode, bigint, number> {
    * Find the key that was pressed to take us from node a to node b.
    */
   keypress(a: SystemNode, b: SystemNode): Direction | "A" | null {
-    const akeys = a.map((v, index) => (index == 0 ? this.keypad.keyFor(v) : this.directions.keyFor(v)));
-    const bkeys = b.map((v, index) => (index == 0 ? this.keypad.keyFor(v) : this.directions.keyFor(v)));
+    const akeys = a.map((v, index) =>
+      index == 0 ? this.keypad.keyFor(v) : this.directions.keyFor(v),
+    );
+    const bkeys = b.map((v, index) =>
+      index == 0 ? this.keypad.keyFor(v) : this.directions.keyFor(v),
+    );
 
     const diffs = akeys.map((v, index) => v !== bkeys[index]);
     const numDifferences = diffs.filter((x) => x).length;
@@ -125,8 +133,12 @@ class System implements Graph<string, SystemNode, bigint, number> {
   }
 
   edgeWeight(a: SystemNode, b: SystemNode): number {
-    const akeys = a.map((v, index) => (index == 0 ? this.keypad.keyFor(v) : this.directions.keyFor(v)));
-    const bkeys = b.map((v, index) => (index == 0 ? this.keypad.keyFor(v) : this.directions.keyFor(v)));
+    const akeys = a.map((v, index) =>
+      index == 0 ? this.keypad.keyFor(v) : this.directions.keyFor(v),
+    );
+    const bkeys = b.map((v, index) =>
+      index == 0 ? this.keypad.keyFor(v) : this.directions.keyFor(v),
+    );
 
     const diffs = akeys.map((v, index) => v !== bkeys[index]);
     const numDifferences = diffs.filter((x) => x).length;
@@ -156,7 +168,7 @@ class System implements Graph<string, SystemNode, bigint, number> {
 
     // Simulate what happens if the human presses activate
     const firstNonActivate = node.findLastIndex(
-      (v, index) => (index == 0 ? this.keypad : this.directions).valueAt(v) !== "A"
+      (v, index) => (index == 0 ? this.keypad : this.directions).valueAt(v) !== "A",
     );
     if (firstNonActivate == 1) {
       // The human pressing "activate" will touch activate on all dpads except the last one before the keypad,
@@ -168,9 +180,17 @@ class System implements Graph<string, SystemNode, bigint, number> {
     } else if (firstNonActivate > 1) {
       // The human pressing "activate" will activate all dpads up to the one we found that isn't over "activate"
       // so we need to move the dpad before it accordingly
-      const movement = nodeForMovement(node[firstNonActivate - 1], this.directions.valueAt(node[firstNonActivate]));
+      const movement = nodeForMovement(
+        node[firstNonActivate - 1],
+        this.directions.valueAt(node[firstNonActivate]),
+      );
       if (movement && this.directions.validCoord(movement)) {
-        neighbours.push([node[0], ...node.slice(1, firstNonActivate - 1), movement, ...node.slice(firstNonActivate)]);
+        neighbours.push([
+          node[0],
+          ...node.slice(1, firstNonActivate - 1),
+          movement,
+          ...node.slice(firstNonActivate),
+        ]);
       }
     }
 
@@ -222,10 +242,18 @@ const nodeForMovement = (node: Coordinate, movement: Direction | "A" | " "): Coo
 };
 
 const movement = (from: Coordinate, to: Coordinate): Direction | null => {
-  if (from[0] - to[0] == -1) return "v";
-  if (from[0] - to[0] == 1) return "^";
-  if (from[1] - to[1] == -1) return ">";
-  if (from[1] - to[1] == 1) return "<";
+  if (from[0] - to[0] == -1) {
+    return "v";
+  }
+  if (from[0] - to[0] == 1) {
+    return "^";
+  }
+  if (from[1] - to[1] == -1) {
+    return ">";
+  }
+  if (from[1] - to[1] == 1) {
+    return "<";
+  }
   return null;
 };
 
