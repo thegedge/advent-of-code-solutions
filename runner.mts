@@ -1,6 +1,6 @@
 #!/usr/bin/env node --use-strict --stack-size=4096 --max-old-space-size=16000 --single-threaded
 import { parse } from "node-html-parser";
-import { mkdir, rm, statfs, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, statfs, writeFile } from "node:fs/promises";
 import { parseArgs, styleText } from "node:util";
 import OpenAI from "openai";
 
@@ -52,6 +52,10 @@ const fetch = async (url: string) => {
   const result = await globalThis.fetch(url, {
     headers: { Cookie: process.env.COOKIE || "" },
   });
+  if (!result.ok) {
+    throw new Error(`Fetching ${url} failed: ${result.status} ${result.statusText}`);
+  }
+
   const text = await result.text();
   return text.replace(/^\n|\n$/, "");
 };
@@ -66,6 +70,47 @@ const puzzleParts = memoize(async (year: number, problem: number) => {
   const dom = parse(result, { blockTextElements: { code: true } });
   return dom.querySelectorAll("article.day-desc");
 });
+
+const summarize = (html: string) => ({
+  parts: parse(html, { blockTextElements: { code: true } }).querySelectorAll("article.day-desc")
+    .length,
+  answers: html.match(/Your puzzle answer was/g)?.length ?? 0,
+});
+
+/**
+ * Refresh the cached pages and inputs.
+ *
+ * If the cached description is incomplete (part 2 not unlocked when previously cached, or answers
+ * not yet recorded), they will be re-fetched ot recomputed.
+ */
+const refreshCache = async (year: number, problem: number) => {
+  const dir = `.cache/${year}/${problem}`;
+  let cached: string;
+  try {
+    cached = await readFile(`${dir}/problem.html`, "utf-8");
+  } catch {
+    return; // Nothing cached, so everything will be fetched fresh anyway
+  }
+
+  const before = summarize(cached);
+  if (before.parts >= 2 && before.answers >= 2) {
+    return;
+  }
+
+  const fresh = await fetch(`https://adventofcode.com/${year}/day/${problem}`);
+  const after = summarize(fresh);
+  if (after.parts === before.parts && after.answers === before.answers) {
+    return;
+  }
+
+  await writeFile(`${dir}/problem.html`, fresh);
+  if (after.parts !== before.parts) {
+    await rm(`${dir}/examples.json`, { force: true });
+  }
+  if (after.answers !== before.answers) {
+    await rm(`${dir}/main.json`, { force: true });
+  }
+};
 
 const inputData = async (year: number, problem: number): Promise<Puzzle> => {
   return await cachedReadJson<Puzzle>(`${year}/${problem}/main.json`, async () => {
@@ -206,11 +251,11 @@ const fetchExamples = async (year: number, problem: number): Promise<Puzzle[]> =
       return [];
     }
 
-    const sanitized = content
-      .replaceAll(/<think>[\s\S]*?<\/think>\s*/g, "")
-      // oxlint-disable-next-line no-useless-escape -- oxlint rule is wrong, \A is valid
-      .replace(/\A[^[]+|[^]]+\Z/, "")
-      .trim();
+    const withoutThinking = content.replaceAll(/<think>[\s\S]*?<\/think>\s*/g, "");
+    const sanitized = withoutThinking.slice(
+      withoutThinking.indexOf("["),
+      withoutThinking.lastIndexOf("]") + 1,
+    );
     return JSON.parse(sanitized) as Puzzle[];
   });
 
@@ -288,6 +333,8 @@ const main = async (argv: string[]) => {
     await rm(`.cache/${year}/${problem}`, { recursive: true, force: true });
   }
 
+  await refreshCache(year, problem);
+
   const mod = await importProblem(year, problem);
   if (!mod) {
     console.error(
@@ -330,29 +377,20 @@ const main = async (argv: string[]) => {
     const { puzzle, part1, part2 } = result;
     console.log(`-- ${puzzle.name} -------------------------\n`);
 
-    if (part1) {
-      const [part1Result, part1Duration] = part1;
-      const part1Emoji = emojiForResult(part1Result, puzzle.outputPart1);
-      console.log(
-        part1Emoji,
-        styleText("dim", "Part 1 result:"),
-        part1Result instanceof Error
-          ? styleText("red", part1Result.stack || part1Result.message)
-          : String(part1Result),
-        styleText(["italic", "cyan"], `(${part1Duration})`),
-      );
-    }
+    for (const [label, part, expected] of [
+      ["Part 1", part1, puzzle.outputPart1],
+      ["Part 2", part2, puzzle.outputPart2],
+    ] as const) {
+      if (!part) {
+        continue;
+      }
 
-    if (part2) {
-      const [part2Result, part2Duration] = part2;
-      const part2Emoji = emojiForResult(part2Result, puzzle.outputPart2);
+      const [value, duration] = part;
       console.log(
-        part2Emoji,
-        styleText("dim", "Part 2 result:"),
-        part2Result instanceof Error
-          ? styleText("red", part2Result.stack || part2Result.message)
-          : String(part2Result),
-        styleText(["italic", "cyan"], `(${part2Duration})`),
+        emojiForResult(value, expected),
+        styleText("dim", `${label} result:`),
+        value instanceof Error ? styleText("red", value.stack || value.message) : String(value),
+        styleText(["italic", "cyan"], `(${duration})`),
       );
     }
 
@@ -371,12 +409,13 @@ const measure = <T,>(fn: () => T): [result: T | Error, duration: string] => {
   const duration = performance.now() - start;
 
   let measurement: string;
+  // `duration` is in milliseconds
   if (duration < 1) {
-    measurement = `${(duration * 1000).toFixed(0)}ns`;
-  } else if (duration >= 1000) {
-    measurement = `${duration.toFixed(2)}s`;
+    measurement = `${(duration * 1000).toFixed(0)}µs`;
   } else if (duration >= 10_000) {
-    measurement = `${duration.toFixed(0)}s`;
+    measurement = `${(duration / 1000).toFixed(0)}s`;
+  } else if (duration >= 1000) {
+    measurement = `${(duration / 1000).toFixed(2)}s`;
   } else {
     measurement = `${duration.toFixed(0)}ms`;
   }
